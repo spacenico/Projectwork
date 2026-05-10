@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prenotazione - Spazio Studio Condiviso</title>
+    <link rel="stylesheet" href="style.css?v=8.0">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Spazio Studio</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="chi-siamo.html">Chi Siamo</a></li>
+                <li><a href="servizi.html">Servizi</a></li>
+                <li><a href="prenotazione.html" class="active">Prenotazione</a></li>
+                <li><a href="contatti.html">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <section class="page-header">
+            <h1>Prenota la Tua Postazione</h1>
+            <p>Prenota facilmente il tuo spazio di studio</p>
+        </section>
+        
+        <div class="container">
+            <div class="form-container">
+                <h2>Prenotazione Postazione</h2>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="nome" class="form-label">Nome Completo</label>
+                        <input type="text" id="nome" name="nome" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="posti" class="form-label">Numero di Posti</label>
+                        <input type="number" id="posti" name="posti" class="form-input" min="1" max="24" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="data" class="form-label">Data</label>
+                        <input type="date" id="data" name="data" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fasciaOraria" class="form-label">Fascia Oraria</label>
+                        <select id="fasciaOraria" name="fasciaOraria" class="form-select" required>
+                            <option value="">Seleziona una fascia oraria</option>
+                            <option value="09:00-11:00">09:00 - 11:00</option>
+                            <option value="11:00-13:00">11:00 - 13:00</option>
+                            <option value="14:00-16:00">14:00 - 16:00</option>
+                            <option value="16:00-18:00">16:00 - 18:00</option>
+                            <option value="18:00-20:00">18:00 - 20:00</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-full">Prenota Ora</button>
+                </form>
+                
+                <div id="message" class="message"></div>
+            </div>
+            
+            <div class="availability">
+                <h3>Disponibilità in Tempo Reale</h3>
+                <div class="availability-number" id="disponibilitaNumero">24</div>
+                <div class="availability-text">Posti Disponibili</div>
+                <div class="availability-bar">
+                    <div class="availability-fill" id="disponibilitaBar" style="width: 100%"></div>
+                </div>
+            </div>
+            
+            
+            <section>
+                <h3>Le Tue Prenotazioni Attive</h3>
+                <div id="prenotazioniAttive">
+                    <p>Nessuna prenotazione attiva</p>
+                </div>
+            </section>
+            
+        </div>
+        
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Spazio Studio Condiviso. Tutti i diritti riservati.</p>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
